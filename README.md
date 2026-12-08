@@ -121,6 +121,17 @@ For example, an authorized user can include a non-sensitive reference ID in full
 
 No GUI, display server or Tkinter required for the CLI. Use it in CI, pre-import checks or scripts. Install `csv-guardian-local` (add the Excel extra for XLSX). Exit codes: 0 clean, 1 findings, 2 inspection or argument error. See [CI and pre-import examples](docs/automation.md). Do not upload reports containing private data to public CI artifacts.
 
+## Batch auditing and CSV cleanup (v0.6.0 development)
+
+```sh
+csv-guardian-batch january.csv february.xlsx --schema schema.json --output batch.json
+csv-guardian-clean incoming.csv cleaned.csv --drop-blank-rows --drop-duplicate-rows
+```
+
+Batch auditing processes files sequentially and independently. It returns private JSON reports numbered in input order (no filenames or paths in the batch envelope), including errors. Exit codes: 0 all clean, 1 findings, 2 any failure. XLSX uses the active worksheet. Reports may still contain column and worksheet names. All reports remain in memory for the batch; keep the batch size reasonable.
+
+Cleanup is CSV-only and opt-in. It removes entirely blank records and/or exact repeated data records, preserving the header and the first occurrence. It never guesses missing values, changes cell strings, fixes formulas, or overwrites the input or an existing destination. CSV formatting/quoting and line endings can change. Review removed rows and the cleaned copy before use; duplicates may be intentional. Formulas are not sanitized for spreadsheet applications. A disk-write error may leave a partial new output. Re-audit the new copy before importing. These commands are available in the development branch, not in older PyPI versions.
+
 ## Desktop and native Excel (v0.3.0)
 
 Install Python 3.10+ with Tkinter (on some Linux systems install python3-tk separately). For native XLSX support:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (development)
+
+- Add separate headless batch auditing for CSV and XLSX with per-file status.
+- Add explicit CSV cleanup into a new file: remove blank and exact duplicate rows.
+- Add eleven regression tests. All features remain free under MIT.
+
 ## 0.5.0
 
 - Add project policies, keyboard navigation, accessible report markup, and a local clear-results control.
