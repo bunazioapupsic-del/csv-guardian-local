@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="CSV Guardian shield">
+<rect x="2" y="2" width="92" height="92" rx="24" fill="#122a32"/>
+<path d="M48 12 77 24v24c0 17-12 29-29 37C31 77 19 65 19 48V24Z" fill="#19454a" stroke="#64ead0" stroke-width="3"/>
+<path d="M30 32h36v30H30zM30 42h36M30 52h36M42 32v30M54 32v20" fill="none" stroke="#92b8b6" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="m46 56 8 8 16-20" fill="none" stroke="#64ead0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,5 +1,9 @@
 # CSV Guardian Local
 
+<img src="docs/logo.svg" alt="CSV Guardian shield logo" width="84">
+
+[Windows build (v0.3.0)](https://github.com/bunazioapupsic-del/cvs-guardian/actions/runs/48055959079) · [Open issues](https://github.com/bunazioapupsic-del/cvs-guardian/issues) · [Website source](docs/index.html)
+
 A lightweight, offline CSV quality checker for spreadsheet exports and data preparation. It never modifies the source file or sends data over the network. The core CSV checker has no third-party runtime dependencies. Excel support is optional.
 
 ## Quick start
