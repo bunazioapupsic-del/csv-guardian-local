@@ -13,6 +13,8 @@ Please describe the affected version, platform, steps to reproduce, and potentia
 
 ## Security model
 
-CSV Guardian processes files locally and does not intentionally transmit spreadsheet contents. The original file is never modified. Exported reports may contain headers and worksheet names. The default private mode excludes cell values; optional masked context reveals equality patterns, and full context exposes selected raw values. Review all exports before sharing. Review reports before sharing. Avoid untrusted workbooks; inspect file sizes before opening. Windows builds are unsigned; review the source and provenance before running them.
+CSV Guardian processes files locally and does not intentionally transmit spreadsheet contents. The original file is never modified. Exported reports may contain headers and worksheet names. The default private mode excludes cell values; optional masked context reveals equality patterns, and full context exposes selected raw values. Review all exports before sharing. Avoid untrusted workbooks; inspect file sizes before opening. Windows builds are unsigned; review the source and provenance before running them.
+
+Use Clear results to release the active desktop report, and delete exported files separately; this does not securely erase memory, disk or backups.
 
 Automated dependency scans, static analysis and Scorecard provide limited checks, not a guarantee of safety. Review dependency and workflow changes before merging. No automatic merging of dependency updates is configured.

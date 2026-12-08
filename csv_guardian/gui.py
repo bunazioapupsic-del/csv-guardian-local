@@ -50,6 +50,8 @@ class GuardianApp:
         controls.pack(fill='x', pady=12)
         self.run_button = ttk.Button(controls, text='Analyze file', command=self.run)
         self.run_button.pack(side='left')
+        self.clear_button = ttk.Button(controls, text='Clear results', command=self.clear, state='disabled')
+        self.clear_button.pack(side='left', padx=6)
         self.save_buttons = []
         for fmt in ('html', 'json'):
             button = ttk.Button(controls, text='Save ' + fmt.upper(), command=lambda f=fmt: self.save(f), state='disabled')
@@ -68,10 +70,12 @@ class GuardianApp:
         self.tree.pack(side='left', fill='both', expand=True)
         scroll.pack(side='right', fill='y')
         self.theme()
+        root.bind('<Control-Return>', lambda event: self.run() if not self.run_button.instate(['disabled']) else None)
+        root.bind('<Control-l>', lambda event: self.clear() if not self.clear_button.instate(['disabled']) else None)
         root.after(100, self.poll)
 
     def theme(self):
-        bg, fg, field, accent = ('#17212c','#edf3f9','#243448','#2e6cbb') if self.dark.get() else ('#f3f6fa','#182737','#ffffff','#3679cf')
+        bg, fg, field, accent = ('#17212c','#edf3f9','#243448','#215a9e') if self.dark.get() else ('#f3f6fa','#182737','#ffffff','#215a9e')
         self.root.configure(bg=bg)
         self.style.configure('.', background=bg, foreground=fg, fieldbackground=field, bordercolor=field)
         self.style.configure('TEntry', fieldbackground=field, foreground=fg, insertcolor=fg)
@@ -102,6 +106,7 @@ class GuardianApp:
         for button in self.save_buttons:
             button.configure(state='disabled')
         self.run_button.configure(state='disabled')
+        self.clear_button.configure(state='disabled')
         self.tree.delete(*self.tree.get_children())
         self.status.set('Analyzing locally...')
         def worker():
@@ -124,6 +129,7 @@ class GuardianApp:
                 messagebox.showerror('Cannot inspect file', result)
             else:
                 self.result = result
+                self.clear_button.configure(state='normal')
                 issues = result['issues']
                 self.status.set(f"Records: {result['rows']} | Columns: {len(result['columns'])} | Issues: {len(issues)}"
                                 + (' | Showing first 2,000 issues; export for all.' if len(issues) > 2000 else ''))
@@ -133,6 +139,18 @@ class GuardianApp:
                 for button in self.save_buttons:
                     button.configure(state='normal')
         self.root.after(100, self.poll)
+
+    def clear(self):
+        """Release the active report without deleting any source or export files."""
+        if self.run_button.instate(['disabled']):
+            return
+        self.result = None
+        self.tree.delete(*self.tree.get_children())
+        for button in self.save_buttons:
+            button.configure(state='disabled')
+        self.clear_button.configure(state='disabled')
+        self.status.set('Results cleared. Existing files are unchanged.')
+        self.run_button.focus_set()
 
     def save(self, fmt):
         if self.result is None:

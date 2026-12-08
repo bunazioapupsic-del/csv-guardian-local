@@ -2,6 +2,8 @@
 
 ## 0.5.0
 
+- Add project policies, keyboard navigation, accessible report markup, and a local clear-results control.
+
 - Add opt-in selected-column context for flagged records in private, masked and full modes.
 - Preserve the default private report structure. Masked tokens expose equality, not original characters.
 - Add CLI and desktop context controls and HTML context notices.

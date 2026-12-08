@@ -2,7 +2,7 @@
 
 <img src="docs/logo.svg" alt="CSV Guardian shield logo" width="84">
 
-[Windows build (v0.3.0)](https://github.com/bunazioapupsic-del/cvs-guardian/actions/runs/48055959079) · [Open issues](https://github.com/bunazioapupsic-del/cvs-guardian/issues) · [Website source](docs/index.html)
+[Windows build (v0.4.0)](https://github.com/bunazioapupsic-del/cvs-guardian/actions/runs/48094091733) · [Open issues](https://github.com/bunazioapupsic-del/cvs-guardian/issues) · [Website source](docs/index.html)
 
 A lightweight, offline CSV quality checker for spreadsheet exports and data preparation. It never modifies the source file or sends data over the network. The core CSV checker has no third-party runtime dependencies. Excel support is optional.
 
@@ -149,6 +149,12 @@ HTML reports are standalone, with issue breakdown meters, an escaped details tab
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+## Privacy, accessibility and project policies
+
+See [project policies](docs/policies.html) for privacy, terms, cookies, pricing, deletion and contact information. The app has no account, payment, newsletter or telemetry feature. GitHub Pages is hosted by GitHub, which logs visitor IP addresses for security. The project does not add a cookie banner for tracking it does not perform. See [launch checklist](docs/launch-checklist.md) for the scope and remaining reviews.
+
+Desktop keyboard shortcuts: Ctrl+Enter analyzes the selected file; Ctrl+L clears the active report when available. Clearing does not delete input or exported files or guarantee secure memory erasure. Delete exports separately when no longer needed. Website and desktop accessibility improvements are not a certification.
 
 ## Security and maintenance
 

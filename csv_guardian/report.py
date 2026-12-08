@@ -9,7 +9,7 @@ def render_html(report):
     counts = report['issue_counts']
     maximum = max(counts.values(), default=1)
     bars = ''.join(
-        f'<div class="bar"><span>{esc(kind)}</span><meter min="0" max="{maximum}" value="{int(count)}">{count}</meter><strong>{count}</strong></div>'
+        f'<div class="bar"><span>{esc(kind)}</span><meter aria-label="{esc(kind)} count" min="0" max="{maximum}" value="{int(count)}">{count}</meter><strong>{count}</strong></div>'
         for kind, count in sorted(counts.items())
     ) or '<p>No issues detected.</p>'
     details = ''.join(
@@ -40,7 +40,7 @@ th,td {{ padding: 8px; border-bottom: 1px solid #888; text-align: left; overflow
 <h1>CSV Guardian Local</h1><p>Offline data quality report</p>{sheet}{notice}
 <div class="cards"><div>Records<strong>{int(report['rows'])}</strong></div><div>Columns<strong>{len(report['columns'])}</strong></div><div>Issues<strong>{len(report['issues'])}</strong></div></div>
 <p>Columns: {columns}</p><h2>Issue breakdown</h2>{bars}
-<h2>Details</h2><table><thead><tr><th>Record</th><th>Issue</th><th>Details</th></tr></thead><tbody>{details}</tbody></table>
+<h2>Details</h2><table><thead><tr><th scope="col">Record</th><th scope="col">Issue</th><th scope="col">Details</th></tr></thead><tbody>{details}</tbody></table>
 <p>Reports describe detected issues, not a guarantee of data validity.</p></body></html>"""
 
 
