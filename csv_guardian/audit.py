@@ -2,10 +2,12 @@
 import csv
 from collections import Counter
 from pathlib import Path
+from .schema import matches, normalize, validate_schema
 
 
-def audit(path, delimiter=None, encoding='utf-8-sig'):
+def audit(path, delimiter=None, encoding='utf-8-sig', schema=None):
     """Return a JSON-compatible report. Record numbers include the header."""
+    required, types = validate_schema(schema if schema is not None else {})
     with Path(path).open(encoding=encoding, newline='') as stream:
         sample = stream.read(8192)
         stream.seek(0)
@@ -22,6 +24,9 @@ def audit(path, delimiter=None, encoding='utf-8-sig'):
         def issue(kind, record, **details):
             counts[kind] += 1
             report['issues'].append({'type': kind, 'record': record, **details})
+        present = {normalize(name) for name in (header or [])}
+        for name in sorted(required - present):
+            issue('missing_required_column', 1, column_name=name)
         if header is None:
             issue('missing_header', 1)
         else:
@@ -33,6 +38,8 @@ def audit(path, delimiter=None, encoding='utf-8-sig'):
                     issue('duplicate_header', 1, column=col)
             if not header:
                 issue('missing_header', 1)
+            typed = {col: types[normalize(name)] for col, name in enumerate(header)
+                     if normalize(name) in types and names[normalize(name)] == 1}
             seen = {}
             for record, row in enumerate(reader, 2):
                 report['rows'] += 1
@@ -43,6 +50,9 @@ def audit(path, delimiter=None, encoding='utf-8-sig'):
                 for col, cell in enumerate(row, 1):
                     if not cell.strip():
                         issue('blank_cell', record, column=col)
+                for col, kind in typed.items():
+                    if col < len(row) and row[col].strip() and not matches(row[col], kind):
+                        issue('invalid_type', record, column=col + 1, expected_type=kind)
                 key = tuple(row)
                 if key in seen:
                     issue('duplicate_row', record, first_record=seen[key])

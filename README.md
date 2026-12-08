@@ -26,6 +26,27 @@ Automatically tries comma, semicolon, tab and pipe delimiters; use `--delimiter`
 
 Exit codes: 0 = no issues, 1 = issues found, 2 = input or usage error.
 
+## Optional schema and report export (v0.2.0)
+
+```sh
+python -m csv_guardian examples/sample.csv --schema examples/schema.json --output report.json
+```
+
+Schema example:
+
+```json
+{
+  "required_columns": ["name", "score"],
+  "column_types": {"score": "integer"}
+}
+```
+
+Column names are matched case-insensitively after trimming. Typed columns are also required. Supported types are `string` (any text), `integer` (signed or unsigned decimal digits), `number` (finite decimal, including exponent notation), and `boolean` (true/false, case-insensitive). Blank cells are reported by the original checks and skipped by type validation. Ambiguous duplicate headers are reported but not type-checked. Invalid schema files return exit code 2.
+
+`--output` writes a UTF-8 JSON report to a new file only; existing files, including the input CSV, are never overwritten. It works independently of the `--json` console option. A new report may contain partial output if disk writes fail.
+
+The program works with CSV exports from spreadsheet software, not native XLSX files.
+
 ## Tests
 
 ```sh
