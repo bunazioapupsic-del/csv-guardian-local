@@ -134,6 +134,12 @@ HTML reports are standalone, with issue breakdown meters, an escaped details tab
 python -m unittest discover -s tests -v
 ```
 
+## Security and maintenance
+
+See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting. Automated CodeQL analysis, weekly Python dependency checks and OpenSSF Scorecard assess the repository and its dependencies. Dependabot proposes weekly dependency updates for review. Workflow action references are pinned to commit SHAs; publication still requires a manual main-branch workflow run.
+
+[Security dashboard](https://github.com/bunazioapupsic-del/cvs-guardian/security) · [Workflow runs](https://github.com/bunazioapupsic-del/cvs-guardian/actions) · [OpenSSF Scorecard results (once available)](https://securityscorecards.dev/viewer/?uri=github.com/bunazioapupsic-del/cvs-guardian)
+
 ## Contributions
 
 See CONTRIBUTING.md. This is an early-stage project; real-world samples (synthetic or anonymized only), bug fixes, tests and documentation improvements are welcome.
