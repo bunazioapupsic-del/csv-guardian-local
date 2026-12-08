@@ -15,10 +15,10 @@ dependencies = []
 excel = ["openpyxl>=3.1.5,<4", "defusedxml>=0.7.1,<1"]
 
 [project.urls]
-Homepage = "https://bunazioapupsic-del.github.io/cvs-guardian/"
-Repository = "https://github.com/bunazioapupsic-del/cvs-guardian"
-Issues = "https://github.com/bunazioapupsic-del/cvs-guardian/issues"
-Changelog = "https://github.com/bunazioapupsic-del/cvs-guardian/blob/main/CHANGELOG.md"
+Homepage = "https://bunazioapupsic-del.github.io/cvs-guardian-local/"
+Repository = "https://github.com/bunazioapupsic-del/cvs-guardian-local"
+Issues = "https://github.com/bunazioapupsic-del/cvs-guardian-local/issues"
+Changelog = "https://github.com/bunazioapupsic-del/cvs-guardian-local/blob/main/CHANGELOG.md"
 
 [project.scripts]
 csv-guardian = "csv_guardian.__main__:main"

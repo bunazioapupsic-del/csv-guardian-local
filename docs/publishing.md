@@ -6,7 +6,7 @@ The repository maintainer must create and verify a PyPI account with two-factor 
 
 - PyPI project name: csv-guardian-local
 - Repository owner: bunazioapupsic-del
-- Repository name: cvs-guardian
+- Repository name: cvs-guardian-local (current GitHub slug; use csv-guardian-local if corrected before publishing)
 - Workflow filename: publish-pypi.yml
 - Environment name: pypi
 
@@ -18,7 +18,7 @@ Official instructions: https://docs.pypi.org/trusted-publishers/creating-a-proje
 
 ## Planned repository rename
 
-Current slug: cvs-guardian. Proposed slug: csv-guardian-local. Do not change package name or publish during migration.
+Current slug: cvs-guardian-local. Proposed spelling correction: csv-guardian-local. The PyPI package name stays csv-guardian-local in either case. Do not change package name or publish during migration.
 
 1. Confirm the new slug is available in GitHub Settings > General. Rename the repository there (maintainer only).
 2. Update PyPI's existing project Trusted Publisher configuration to the new exact repository name; retain owner, workflow filename and environment. Remove the old publisher only after the new entry is configured. If necessary use the PyPI project settings to perform the migration.

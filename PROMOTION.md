@@ -6,7 +6,7 @@ These are draft posts for the maintainer to review, adapt, and publish manually 
 
 I am developing CSV Guardian Local, an early-stage MIT-licensed desktop and CLI tool for checking CSV and Excel files offline. It detects empty cells, duplicate records and required-column/type issues, with optional JSON and HTML reports. The initial code was developed with AI assistance. I would appreciate feedback on a small synthetic example or a real usability problem, especially from people who regularly work with spreadsheet exports.
 
-Source and Windows build instructions: https://github.com/bunazioapupsic-del/cvs-guardian
+Source and Windows build instructions: https://github.com/bunazioapupsic-del/cvs-guardian-local
 
 Python package: https://pypi.org/project/csv-guardian-local/
 

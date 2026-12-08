@@ -7,7 +7,7 @@ Security fixes are intended for the latest published minor release (currently 0.
 ## Reporting a vulnerability
 
 Use the repository's **Security > Report a vulnerability** option if private vulnerability reporting is enabled:
-https://github.com/bunazioapupsic-del/cvs-guardian/security
+https://github.com/bunazioapupsic-del/cvs-guardian-local/security
 
 Please describe the affected version, platform, steps to reproduce, and potential impact. Use synthetic examples. Never upload real private spreadsheets, tokens, credentials, or exploit details in public issues. If private reporting is unavailable, open an issue requesting a private contact channel without describing the vulnerability.
 
