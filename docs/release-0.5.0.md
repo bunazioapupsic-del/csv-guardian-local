@@ -12,7 +12,7 @@ The v0.5.0 source passed the six automated workflows at commit 8c383c498de9cbc70
 
 ## Maintainer checklist
 
-- Confirm the final GitHub repository spelling and update all links.
+- Repository spelling corrected; links updated. Verify the hosted site and any external announcement links.
 - Configure the existing PyPI project's Trusted Publisher with the exact final GitHub repository name.
 - Check the latest main-branch CI and verify GitHub Pages at the new URL.
 - Review and manually smoke-test the Windows build; keep the unsigned warning visible.
@@ -20,6 +20,6 @@ The v0.5.0 source passed the six automated workflows at commit 8c383c498de9cbc70
 - Create a GitHub prerelease with tag v0.5.0 targeting the reviewed main commit; optionally attach the reviewed executable ZIP from that commit.
 - Keep v0.6.0 changes in their separate development PR until v0.5.0 is published.
 
-Current verified Windows build: https://github.com/bunazioapupsic-del/cvs-guardian-local/actions/runs/48103854566
+Current verified Windows build: https://github.com/bunazioapupsic-del/csv-guardian-local/actions/runs/48103854566
 
 PyPI: https://pypi.org/project/csv-guardian-local/

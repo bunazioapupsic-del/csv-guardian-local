@@ -6,7 +6,7 @@ The repository maintainer must create and verify a PyPI account with two-factor 
 
 - PyPI project name: csv-guardian-local
 - Repository owner: bunazioapupsic-del
-- Repository name: cvs-guardian-local (current GitHub slug; use csv-guardian-local if corrected before publishing)
+- Repository name: csv-guardian-local
 - Workflow filename: publish-pypi.yml
 - Environment name: pypi
 
@@ -16,12 +16,6 @@ Before each later publication, update the version and changelog, verify tests, a
 
 Official instructions: https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
 
-## Planned repository rename
+## Repository rename (completed)
 
-Current slug: cvs-guardian-local. Proposed spelling correction: csv-guardian-local. The PyPI package name stays csv-guardian-local in either case. Do not change package name or publish during migration.
-
-1. Confirm the new slug is available in GitHub Settings > General. Rename the repository there (maintainer only).
-2. Update PyPI's existing project Trusted Publisher configuration to the new exact repository name; retain owner, workflow filename and environment. Remove the old publisher only after the new entry is configured. If necessary use the PyPI project settings to perform the migration.
-3. Verify the new GitHub Pages address and update repository/website links in source, metadata, documentation and promotion drafts. GitHub repository redirects do not guarantee Pages redirects.
-4. Recheck CI, Pages, security settings and publishing environment. Publish the next reviewed version only after the new publisher is configured. Do not attempt to overwrite an already published version.
-5. Update public announcement links where feasible; do not recreate the old repository name.
+The GitHub repository is now `bunazioapupsic-del/csv-guardian-local`. The PyPI distribution remains `csv-guardian-local`. Use the exact current GitHub slug in the existing PyPI project's Trusted Publisher settings. Once the correct publisher is registered, remove obsolete publisher entries. Verify the GitHub Pages deployment and publishing environment before the next manual release.

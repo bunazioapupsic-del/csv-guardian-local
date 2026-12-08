@@ -2,7 +2,7 @@
 
 <img src="docs/logo.svg" alt="CSV Guardian shield logo" width="84">
 
-[Windows build (v0.5.0)](https://github.com/bunazioapupsic-del/cvs-guardian-local/actions/runs/48103854566) · [Open issues](https://github.com/bunazioapupsic-del/cvs-guardian-local/issues) · [Website source](docs/index.html)
+[Windows build (v0.5.0)](https://github.com/bunazioapupsic-del/csv-guardian-local/actions/runs/48103854566) · [Open issues](https://github.com/bunazioapupsic-del/csv-guardian-local/issues) · [Website source](docs/index.html)
 
 A lightweight, offline CSV quality checker for spreadsheet exports and data preparation. It never modifies the source file or sends data over the network. The core CSV checker has no third-party runtime dependencies. Excel support is optional.
 
@@ -160,7 +160,7 @@ Desktop keyboard shortcuts: Ctrl+Enter analyzes the selected file; Ctrl+L clears
 
 See [SECURITY.md](SECURITY.md) for responsible vulnerability reporting. Automated CodeQL analysis, weekly Python dependency checks and OpenSSF Scorecard assess the repository and its dependencies. Dependabot proposes weekly dependency updates for review. Workflow action references are pinned to commit SHAs; publication still requires a manual main-branch workflow run.
 
-[Security dashboard](https://github.com/bunazioapupsic-del/cvs-guardian-local/security) · [Workflow runs](https://github.com/bunazioapupsic-del/cvs-guardian-local/actions) · [OpenSSF Scorecard results (once available)](https://securityscorecards.dev/viewer/?uri=github.com/bunazioapupsic-del/cvs-guardian-local)
+[Security dashboard](https://github.com/bunazioapupsic-del/csv-guardian-local/security) · [Workflow runs](https://github.com/bunazioapupsic-del/csv-guardian-local/actions) · [OpenSSF Scorecard results (once available)](https://securityscorecards.dev/viewer/?uri=github.com/bunazioapupsic-del/csv-guardian-local)
 
 ## Contributions
 
