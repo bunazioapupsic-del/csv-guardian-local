@@ -3,8 +3,8 @@ import argparse
 import csv
 import json
 import sys
-from pathlib import Path
-from .audit import audit
+from .workbook import audit_file
+from .report import write_report
 from .schema import load_schema
 
 
@@ -16,16 +16,19 @@ def main(argv=None):
     parser.add_argument('--json', action='store_true', help='Print JSON instead of text')
     parser.add_argument('--schema', help='JSON column validation rules')
     parser.add_argument('--output', help='Create a new JSON report file (never overwrite)')
+    parser.add_argument('--sheet', help='Excel worksheet name (default: active worksheet)')
+    parser.add_argument('--html', help='Create a new HTML report (never overwrite)')
     args = parser.parse_args(argv)
     try:
         schema = load_schema(args.schema) if args.schema else None
-        report = audit(args.file, '\t' if args.delimiter == 'tab' else args.delimiter, args.encoding, schema)
+        report = audit_file(args.file, delimiter='\t' if args.delimiter == 'tab' else args.delimiter,
+                            encoding=args.encoding, schema=schema, sheet=args.sheet)
         if args.output:
-            with Path(args.output).open('x', encoding='utf-8') as stream:
-                json.dump(report, stream, ensure_ascii=True, indent=2)
-                stream.write('\n')
+            write_report(args.output, report)
+        if args.html:
+            write_report(args.html, report, format='html')
     except (OSError, UnicodeError, csv.Error, LookupError, ValueError) as exc:
-        print(f'Cannot inspect CSV: {exc}', file=sys.stderr)
+        print(f'Cannot inspect file: {exc}', file=sys.stderr)
         return 2
     if args.json:
         print(json.dumps(report, ensure_ascii=True, indent=2))

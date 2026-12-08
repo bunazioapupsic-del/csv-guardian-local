@@ -1,6 +1,6 @@
 # CSV Guardian Local
 
-A lightweight, offline CSV quality checker for spreadsheet exports and data preparation. It never modifies the source file or sends data over the network. No runtime dependencies.
+A lightweight, offline CSV quality checker for spreadsheet exports and data preparation. It never modifies the source file or sends data over the network. The core CSV checker has no third-party runtime dependencies. Excel support is optional.
 
 ## Quick start
 
@@ -45,7 +45,28 @@ Column names are matched case-insensitively after trimming. Typed columns are al
 
 `--output` writes a UTF-8 JSON report to a new file only; existing files, including the input CSV, are never overwritten. It works independently of the `--json` console option. A new report may contain partial output if disk writes fail.
 
-The program works with CSV exports from spreadsheet software, not native XLSX files.
+## Desktop and native Excel (v0.3.0)
+
+Install Python 3.10+ with Tkinter (on some Linux systems install python3-tk separately). For native XLSX support:
+
+```sh
+python -m pip install ".[excel]"
+python desktop.py
+```
+
+The desktop app supports file browsing, an optional schema, worksheet selection, a responsive background analysis task, light/dark themes and HTML/JSON report export. It shows the first 2,000 issues; exported reports contain all detected issues.
+
+CLI example:
+
+```sh
+python -m csv_guardian workbook.xlsx --sheet Data --html report.html
+```
+
+Excel inspection uses the active worksheet unless a sheet name is given. The first row is the header. Formula expressions are treated as text, not executed or recalculated; values are converted to strings. Formatted blank rows and columns within worksheet dimensions may appear as issues. XLSX only (not legacy XLS or XLSM); worksheets over two million cells are rejected. Inspect trusted workbooks only. Reports may reveal column names and worksheet names, so review them before sharing.
+
+HTML reports are standalone, with issue breakdown meters, an escaped details table and automatic system color scheme. No scripts or remote assets. Existing reports are never overwritten. The Windows build workflow publishes an unsigned executable as a downloadable Actions artifact after a successful run; Windows may show a SmartScreen warning. No installer or signed binary is provided.
+
+
 
 ## Tests
 

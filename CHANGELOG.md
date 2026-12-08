@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Desktop app with file selection, light/dark themes and background analysis.
+- Optional native XLSX inspection, worksheet selection and shared schema validation.
+- Standalone escaped HTML reports with issue breakdown.
+- Windows executable build workflow and eleven additional tests.
+
 ## 0.2.0
 
 - Validate required columns and column types using optional JSON schemas.
@@ -11,4 +18,4 @@
 
 - Initial offline CSV auditor, documentation, MIT license and automated tests.
 
-Both versions were developed with AI assistance.
+Development is AI-assisted.
