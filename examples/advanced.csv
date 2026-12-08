@@ -1,0 +1,5 @@
+id,score,status
+S01,95,active
+S02,105,active
+S01,70,unknown
+S03,0,inactive

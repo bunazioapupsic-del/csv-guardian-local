@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Validate unique IDs, inclusive numeric ranges and allowed column values in CSV and XLSX.
+- Keep existing schema behavior and omit offending cell values from diagnostics.
+- Add an advanced synthetic example, fifteen regression tests and a CLI version flag.
+- Improve package metadata and installation documentation.
+- Include the multiline CSV example and record-number regression test contributed by @haseemajaz in PR #3.
+
 ## 0.3.0
 
 - Desktop app with file selection, light/dark themes and background analysis.

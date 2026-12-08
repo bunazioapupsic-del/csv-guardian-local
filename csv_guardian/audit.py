@@ -2,7 +2,7 @@
 import csv
 from collections import Counter
 from pathlib import Path
-from .schema import matches, normalize, validate_schema
+from .schema import compile_schema, matches, normalize, numeric_value
 
 
 def audit(path, delimiter=None, encoding='utf-8-sig', schema=None):
@@ -21,7 +21,7 @@ def audit(path, delimiter=None, encoding='utf-8-sig', schema=None):
 
 def audit_rows(rows, delimiter=None, schema=None):
     """Audit an iterable of string records (first record is the header)."""
-    required, types = validate_schema(schema if schema is not None else {})
+    required, types, rules = compile_schema(schema if schema is not None else {})
     reader = iter(rows)
     header = next(reader, None)
     report = {'delimiter': delimiter, 'columns': header or [], 'rows': 0,
@@ -46,6 +46,9 @@ def audit_rows(rows, delimiter=None, schema=None):
             issue('missing_header', 1)
         typed = {col: types[normalize(name)] for col, name in enumerate(header)
                  if normalize(name) in types and names[normalize(name)] == 1}
+        constrained = {col: rules[normalize(name)] for col, name in enumerate(header)
+                       if normalize(name) in rules and names[normalize(name)] == 1}
+        seen_values = {col: {} for col, rule in constrained.items() if rule.get('unique')}
         seen = {}
         for record, row in enumerate(reader, 2):
             report['rows'] += 1
@@ -59,6 +62,26 @@ def audit_rows(rows, delimiter=None, schema=None):
             for col, kind in typed.items():
                 if col < len(row) and row[col].strip() and not matches(row[col], kind):
                     issue('invalid_type', record, column=col + 1, expected_type=kind)
+            for col, rule in constrained.items():
+                if col >= len(row) or not row[col].strip():
+                    continue
+                value = row[col].strip()
+                if col in seen_values:
+                    first = seen_values[col].get(value)
+                    if first is not None:
+                        issue('duplicate_value', record, column=col + 1, first_record=first)
+                    else:
+                        seen_values[col][value] = record
+                if 'allowed_values' in rule and value not in rule['allowed_values']:
+                    issue('disallowed_value', record, column=col + 1)
+                if 'min' in rule or 'max' in rule:
+                    if col in typed and not matches(value, typed[col]):
+                        continue  # already reported invalid_type
+                    number = numeric_value(value)
+                    if number is None:
+                        issue('invalid_type', record, column=col + 1, expected_type='number')
+                    elif ('min' in rule and number < rule['min']) or ('max' in rule and number > rule['max']):
+                        issue('out_of_range', record, column=col + 1)
             key = tuple(row)
             if key in seen:
                 issue('duplicate_row', record, first_record=seen[key])

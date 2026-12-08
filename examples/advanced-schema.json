@@ -1,0 +1,25 @@
+{
+  "required_columns": [
+    "id",
+    "score",
+    "status"
+  ],
+  "column_types": {
+    "score": "integer"
+  },
+  "column_rules": {
+    "id": {
+      "unique": true
+    },
+    "score": {
+      "min": 0,
+      "max": 100
+    },
+    "status": {
+      "allowed_values": [
+        "active",
+        "inactive"
+      ]
+    }
+  }
+}

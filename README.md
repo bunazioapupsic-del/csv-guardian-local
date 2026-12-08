@@ -16,7 +16,15 @@ python -m csv_guardian examples/sample.csv --json
 python -m csv_guardian examples/sample.csv --delimiter ';'
 ```
 
-Optional installation: `python -m pip install .`, then `csv-guardian file.csv`.
+Install from [PyPI](https://pypi.org/project/csv-guardian-local/):
+
+```sh
+python -m pip install "csv-guardian-local[excel]"
+csv-guardian --version
+csv-guardian-desktop
+```
+
+For development from a checkout, use `python -m pip install ".[excel]"`. The CSV-only package can be installed without the Excel extra.
 
 ## Checks
 
@@ -48,6 +56,54 @@ Schema example:
 Column names are matched case-insensitively after trimming. Typed columns are also required. Supported types are `string` (any text), `integer` (signed or unsigned decimal digits), `number` (finite decimal, including exponent notation), and `boolean` (true/false, case-insensitive). Blank cells are reported by the original checks and skipped by type validation. Ambiguous duplicate headers are reported but not type-checked. Invalid schema files return exit code 2.
 
 `--output` writes a UTF-8 JSON report to a new file only; existing files, including the input CSV, are never overwritten. It works independently of the `--json` console option. A new report may contain partial output if disk writes fail.
+
+## Advanced column rules (v0.4.0)
+
+Add `column_rules` to an optional JSON schema:
+
+```json
+{
+  "required_columns": [
+    "id",
+    "score",
+    "status"
+  ],
+  "column_types": {
+    "score": "integer"
+  },
+  "column_rules": {
+    "id": {
+      "unique": true
+    },
+    "score": {
+      "min": 0,
+      "max": 100
+    },
+    "status": {
+      "allowed_values": [
+        "active",
+        "inactive"
+      ]
+    }
+  }
+}
+```
+
+Try the example from a source checkout:
+
+```sh
+python -m csv_guardian examples/advanced.csv --schema examples/advanced-schema.json --html advanced-report.html
+```
+
+It reports three issues: a score outside the range, a repeated ID and a status outside the allowed list. The same rules work in the desktop app and for XLSX worksheets.
+
+- `unique`: when true, reports repeated nonblank values and the first matching logical record. Comparison trims whitespace but is case-sensitive; numeric-looking text such as "01" and "1" remains distinct.
+- `min` and `max`: optional inclusive finite numeric bounds; nonnumeric values are reported as invalid types. If a column type is specified, it must be integer or number.
+- `allowed_values`: nonempty list of permitted strings, trimmed and case-sensitive.
+- Columns with rules are required. Blank cells use the existing blank-cell check; ambiguous duplicate headers are reported but not checked against rules. Reports omit offending cell values and allowed-value lists, but may contain column and worksheet names.
+- Multiple checks can report the same record. Uniqueness checks retain distinct values in memory.
+
+The original schema format remains supported.
 
 ## Desktop and native Excel (v0.3.0)
 

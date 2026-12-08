@@ -8,6 +8,8 @@ I am developing CSV Guardian Local, an early-stage MIT-licensed desktop and CLI 
 
 Source and Windows build instructions: https://github.com/bunazioapupsic-del/cvs-guardian
 
+Python package: https://pypi.org/project/csv-guardian-local/
+
 ## DEV article outline
 
 - Why a local CSV audit can be useful.
@@ -21,5 +23,5 @@ Source and Windows build instructions: https://github.com/bunazioapupsic-del/cvs
 - Manually test the Windows executable and record results.
 - Activate GitHub Pages from main /docs and verify its URL.
 - Publish actual screenshots after running the desktop app.
-- Check PyPI name availability, create a maintainer account, and configure a trusted publisher before uploading a reviewed distribution.
+- PyPI v0.3.0 has been published. Review and test v0.4.0 before manually publishing; update launch text only after publication succeeds.
 - Read the rules of each community before posting. Be transparent about AI-assisted development.

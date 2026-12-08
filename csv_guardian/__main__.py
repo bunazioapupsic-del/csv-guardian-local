@@ -3,14 +3,16 @@ import argparse
 import csv
 import json
 import sys
+from . import __version__
 from .workbook import audit_file
 from .report import write_report
 from .schema import load_schema
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description='Check CSV files locally for common data issues.')
-    parser.add_argument('file', help='CSV file to inspect')
+    parser = argparse.ArgumentParser(description='Check CSV and XLSX files locally for common data issues.')
+    parser.add_argument('--version', action='version', version=f'CSV Guardian Local {__version__}')
+    parser.add_argument('file', help='CSV or XLSX file to inspect')
     parser.add_argument('--delimiter', choices=[',', ';', 'tab', '|'], help='Override detection')
     parser.add_argument('--encoding', default='utf-8-sig')
     parser.add_argument('--json', action='store_true', help='Print JSON instead of text')
