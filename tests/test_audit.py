@@ -46,6 +46,12 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(r['rows'],1)
         self.assertEqual(r['issues'],[])
 
+    def test_multiline_example_record_number(self):
+        example = Path(__file__).parent.parent / 'examples' / 'multiline.csv'
+        r = audit(example)
+        self.assertEqual(r['rows'], 2)
+        self.assertEqual(r['issues'], [{'type':'blank_cell','record':3,'column':3}])
+
     def test_blank_row(self):
         r = self.check('a,b\n,\n', delimiter=',')
         self.assertEqual(r['issue_counts'], {'blank_cell':2,'blank_row':1})
