@@ -26,7 +26,7 @@ Optional installation: `python -m pip install .`, then `csv-guardian file.csv`.
 - Exact duplicate records
 - Malformed quoting and decoding errors
 
-Automatically tries comma, semicolon, tab and pipe delimiters; use `--delimiter` to override (use `tab` for tabs). UTF-8 and UTF-8 BOM are supported by default; use `--encoding cp1252` for legacy exports. The first record is treated as a header. Record numbers are logical CSV records, not physical line numbers. The report does not contain cell values, but does include column names. Duplicate checks retain rows in memory; use smaller files when memory is limited. Delimiter detection is heuristic. Blank fields are warnings, not proof of invalid data.
+Automatically tries comma, semicolon, tab and pipe delimiters; use `--delimiter` to override (use `tab` for tabs). UTF-8 and UTF-8 BOM are supported by default; use `--encoding cp1252` for legacy exports. The first record is treated as a header. Record numbers are logical CSV records, not physical line numbers. For example, in `examples/multiline.csv` the quoted note for Ana spans physical lines 2-3, so Ion's row on physical line 4 is record 3. Running `python -m csv_guardian examples/multiline.csv` reports `Record 3: blank_cell (column=3)` for Ion's empty score (exit code 1). The report does not contain cell values, but does include column names. Duplicate checks retain rows in memory; use smaller files when memory is limited. Delimiter detection is heuristic. Blank fields are warnings, not proof of invalid data.
 
 Exit codes: 0 = no issues, 1 = issues found, 2 = input or usage error.
 
