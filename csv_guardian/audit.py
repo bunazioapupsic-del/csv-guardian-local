@@ -2,10 +2,11 @@
 import csv
 from collections import Counter
 from pathlib import Path
+from .context import ReportContext
 from .schema import compile_schema, matches, normalize, numeric_value
 
 
-def audit(path, delimiter=None, encoding='utf-8-sig', schema=None):
+def audit(path, delimiter=None, encoding='utf-8-sig', schema=None, *, context_mode='private', context_columns=None):
     """Return a JSON-compatible report. Record numbers include the header."""
     with Path(path).open(encoding=encoding, newline='') as stream:
         sample = stream.read(8192)
@@ -16,18 +17,28 @@ def audit(path, delimiter=None, encoding='utf-8-sig', schema=None):
             except csv.Error:
                 delimiter = ','
         reader = csv.reader(stream, delimiter=delimiter, strict=True)
-        return audit_rows(reader, delimiter, schema)
+        return audit_rows(reader, delimiter, schema, context_mode=context_mode, context_columns=context_columns)
 
 
-def audit_rows(rows, delimiter=None, schema=None):
+def audit_rows(rows, delimiter=None, schema=None, *, context_mode='private', context_columns=None):
     """Audit an iterable of string records (first record is the header)."""
     required, types, rules = compile_schema(schema if schema is not None else {})
     reader = iter(rows)
     header = next(reader, None)
     report = {'delimiter': delimiter, 'columns': header or [], 'rows': 0,
               'issues': [], 'issue_counts': {}}
+    context = ReportContext(context_mode, context_columns, header)
+    if context_mode != 'private':
+        report['context_policy'] = context.metadata()
+    row = None
+    row_context = None
     counts = Counter()
     def issue(kind, record, **details):
+        nonlocal row_context
+        if context_mode != 'private' and record > 1 and row is not None:
+            if row_context is None:
+                row_context = context.for_row(row)
+            details['context'] = row_context
         counts[kind] += 1
         report['issues'].append({'type': kind, 'record': record, **details})
     present = {normalize(name) for name in (header or [])}
@@ -51,6 +62,7 @@ def audit_rows(rows, delimiter=None, schema=None):
         seen_values = {col: {} for col, rule in constrained.items() if rule.get('unique')}
         seen = {}
         for record, row in enumerate(reader, 2):
+            row_context = None
             report['rows'] += 1
             if len(row) != len(header):
                 issue('wrong_column_count', record, expected=len(header), actual=len(row))

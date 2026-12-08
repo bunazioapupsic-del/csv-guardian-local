@@ -3,12 +3,12 @@ from pathlib import Path
 from .audit import audit, audit_rows
 
 
-def audit_file(path, *, delimiter=None, encoding='utf-8-sig', schema=None, sheet=None):
+def audit_file(path, *, delimiter=None, encoding='utf-8-sig', schema=None, sheet=None, context_mode='private', context_columns=None):
     """Inspect CSV or one XLSX worksheet, without saving changes."""
     if Path(path).suffix.lower() != '.xlsx':
         if sheet is not None:
             raise ValueError('A worksheet can only be selected for XLSX files')
-        return audit(path, delimiter, encoding, schema)
+        return audit(path, delimiter, encoding, schema, context_mode=context_mode, context_columns=context_columns)
     if delimiter is not None:
         raise ValueError('A delimiter does not apply to XLSX files')
     try:
@@ -38,7 +38,7 @@ def audit_file(path, *, delimiter=None, encoding='utf-8-sig', schema=None, sheet
                     raise ValueError('Worksheet exceeds the 2 million cell inspection limit')
                 yield ['' if value is None else str(value) for value in row]
 
-        report = audit_rows(rows(), schema=schema)
+        report = audit_rows(rows(), schema=schema, context_mode=context_mode, context_columns=context_columns)
         report['sheet'] = ws.title
         return report
     finally:

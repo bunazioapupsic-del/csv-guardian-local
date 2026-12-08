@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+- Add opt-in selected-column context for flagged records in private, masked and full modes.
+- Preserve the default private report structure. Masked tokens expose equality, not original characters.
+- Add CLI and desktop context controls and HTML context notices.
+- Document headless CLI integration in CI and pre-import scripts.
+- Changes inspired by community feedback on r/SideProject.
+
 ## 0.4.0
 
 - Validate unique IDs, inclusive numeric ranges and allowed column values in CSV and XLSX.

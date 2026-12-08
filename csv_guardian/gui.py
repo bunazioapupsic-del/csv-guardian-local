@@ -19,6 +19,8 @@ class GuardianApp:
         self.dark = tk.BooleanVar(value=True)
         self.path, self.schema, self.sheet = (tk.StringVar() for _ in range(3))
         self.status = tk.StringVar(value='Choose a CSV or XLSX file to get started.')
+        self.context_mode = tk.StringVar(value='private')
+        self.context_columns = tk.StringVar()
         self.result = None
         self.events = queue.Queue()
         panel = ttk.Frame(root, padding=20)
@@ -36,6 +38,14 @@ class GuardianApp:
         row.pack(fill='x', pady=5)
         ttk.Label(row, text='Excel sheet (optional)', width=23).pack(side='left')
         ttk.Entry(row, textvariable=self.sheet).pack(side='left', fill='x', expand=True)
+        privacy = ttk.Frame(panel)
+        privacy.pack(fill='x', pady=5)
+        ttk.Label(privacy, text='Report context', width=23).pack(side='left')
+        ttk.Combobox(privacy, textvariable=self.context_mode, values=('private', 'masked', 'full'),
+                     state='readonly', width=10).pack(side='left')
+        ttk.Entry(privacy, textvariable=self.context_columns).pack(side='left', fill='x', expand=True, padx=6)
+        ttk.Label(panel, text='Optional context: enter selected headers separated by commas. Private is the default.',
+                  wraplength=650).pack(anchor='w')
         controls = ttk.Frame(panel)
         controls.pack(fill='x', pady=12)
         self.run_button = ttk.Button(controls, text='Analyze file', command=self.run)
@@ -80,6 +90,14 @@ class GuardianApp:
         if not path:
             messagebox.showwarning('Select a file', 'Choose a CSV or XLSX file first.')
             return
+        mode = self.context_mode.get()
+        columns = [name.strip() for name in self.context_columns.get().split(',') if name.strip()]
+        if mode != 'private':
+            warning = ('Full context exposes actual selected cell values in the preview and exported reports.'
+                       if mode == 'full' else
+                       'Masked context exposes equality patterns and blank/missing states, not actual values.')
+            if not messagebox.askyesno('Confirm report context', warning + '\nReview reports before sharing. Continue?'):
+                return
         self.result = None
         for button in self.save_buttons:
             button.configure(state='disabled')
@@ -89,7 +107,7 @@ class GuardianApp:
         def worker():
             try:
                 schema = load_schema(schema_path) if schema_path else None
-                self.events.put(('ok', audit_file(path, schema=schema, sheet=sheet)))
+                self.events.put(('ok', audit_file(path, schema=schema, sheet=sheet, context_mode=mode, context_columns=columns)))
             except Exception as exc:
                 self.events.put(('error', str(exc)))
         threading.Thread(target=worker, daemon=True).start()
@@ -119,6 +137,9 @@ class GuardianApp:
     def save(self, fmt):
         if self.result is None:
             return
+        if self.result.get('context_policy', {}).get('mode') == 'full':
+            if not messagebox.askyesno('Sensitive report', 'This report includes selected raw cell values. Save anyway?'):
+                return
         path = filedialog.asksaveasfilename(defaultextension='.'+fmt, filetypes=[(fmt.upper(), '*.'+fmt)])
         if not path:
             return

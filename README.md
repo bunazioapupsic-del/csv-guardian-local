@@ -34,7 +34,7 @@ For development from a checkout, use `python -m pip install ".[excel]"`. The CSV
 - Exact duplicate records
 - Malformed quoting and decoding errors
 
-Automatically tries comma, semicolon, tab and pipe delimiters; use `--delimiter` to override (use `tab` for tabs). UTF-8 and UTF-8 BOM are supported by default; use `--encoding cp1252` for legacy exports. The first record is treated as a header. Record numbers are logical CSV records, not physical line numbers. For example, in `examples/multiline.csv` the quoted note for Ana spans physical lines 2-3, so Ion's row on physical line 4 is record 3. Running `python -m csv_guardian examples/multiline.csv` reports `Record 3: blank_cell (column=3)` for Ion's empty score (exit code 1). The report does not contain cell values, but does include column names. Duplicate checks retain rows in memory; use smaller files when memory is limited. Delimiter detection is heuristic. Blank fields are warnings, not proof of invalid data.
+Automatically tries comma, semicolon, tab and pipe delimiters; use `--delimiter` to override (use `tab` for tabs). UTF-8 and UTF-8 BOM are supported by default; use `--encoding cp1252` for legacy exports. The first record is treated as a header. Record numbers are logical CSV records, not physical line numbers. For example, in `examples/multiline.csv` the quoted note for Ana spans physical lines 2-3, so Ion's row on physical line 4 is record 3. Running `python -m csv_guardian examples/multiline.csv` reports `Record 3: blank_cell (column=3)` for Ion's empty score (exit code 1). By default the report does not contain cell values, but does include column names. Duplicate checks retain rows in memory; use smaller files when memory is limited. Delimiter detection is heuristic. Blank fields are warnings, not proof of invalid data.
 
 Exit codes: 0 = no issues, 1 = issues found, 2 = input or usage error.
 
@@ -100,10 +100,26 @@ It reports three issues: a score outside the range, a repeated ID and a status o
 - `unique`: when true, reports repeated nonblank values and the first matching logical record. Comparison trims whitespace but is case-sensitive; numeric-looking text such as "01" and "1" remains distinct.
 - `min` and `max`: optional inclusive finite numeric bounds; nonnumeric values are reported as invalid types. If a column type is specified, it must be integer or number.
 - `allowed_values`: nonempty list of permitted strings, trimmed and case-sensitive.
-- Columns with rules are required. Blank cells use the existing blank-cell check; ambiguous duplicate headers are reported but not checked against rules. Reports omit offending cell values and allowed-value lists, but may contain column and worksheet names.
+- Columns with rules are required. Blank cells use the existing blank-cell check; ambiguous duplicate headers are reported but not checked against rules. Private reports omit offending cell values and allowed-value lists, but may contain column and worksheet names.
 - Multiple checks can report the same record. Uniqueness checks retain distinct values in memory.
 
 The original schema format remains supported.
+
+## Collaboration and report privacy (v0.5.0)
+
+Private mode remains the default. To discuss flagged records without sharing an entire spreadsheet, select only the columns needed for context:
+
+```sh
+csv-guardian examples/advanced.csv --schema examples/advanced-schema.json --context masked --context-column id --html review.html
+```
+
+Masked mode substitutes per-report, per-column opaque tokens such as VALUE-1 for nonblank values. It reveals repeated exact values and blank/missing states, but does not include any characters from the original value. Tokens are not stable across reports and do not guarantee anonymity. Full mode includes the original selected values; use it only when authorized. Both modes add context only to flagged data records, never to every row. Header names and worksheet names are still visible. Context columns must match exactly one header (case-insensitive after trimming). Use repeated `--context-column` flags for multiple columns; the GUI accepts comma-separated names (use CLI for headers containing commas).
+
+For example, an authorized user can include a non-sensitive reference ID in full mode while leaving all other fields hidden. CLI console output and exported reports use the selected mode; review before sharing. Private mode rejects context-column options rather than silently ignoring them.
+
+## Headless CLI and automation
+
+No GUI, display server or Tkinter required for the CLI. Use it in CI, pre-import checks or scripts. Install `csv-guardian-local` (add the Excel extra for XLSX). Exit codes: 0 clean, 1 findings, 2 inspection or argument error. See [CI and pre-import examples](docs/automation.md). Do not upload reports containing private data to public CI artifacts.
 
 ## Desktop and native Excel (v0.3.0)
 

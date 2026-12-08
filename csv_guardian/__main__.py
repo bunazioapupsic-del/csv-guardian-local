@@ -20,11 +20,18 @@ def main(argv=None):
     parser.add_argument('--output', help='Create a new JSON report file (never overwrite)')
     parser.add_argument('--sheet', help='Excel worksheet name (default: active worksheet)')
     parser.add_argument('--html', help='Create a new HTML report (never overwrite)')
+    parser.add_argument('--context', choices=['private', 'masked', 'full'], default='private', help='Optional selected-column context for flagged records; private by default')
+    parser.add_argument('--context-column', action='append', default=[], help='Exact header to include in context (repeat for multiple columns)')
     args = parser.parse_args(argv)
     try:
+        if args.context == 'full':
+            print('Warning: full context can expose selected cell values in console output and reports.', file=sys.stderr)
+        elif args.context == 'masked':
+            print('Warning: masked context reveals equality patterns; review before sharing.', file=sys.stderr)
         schema = load_schema(args.schema) if args.schema else None
         report = audit_file(args.file, delimiter='\t' if args.delimiter == 'tab' else args.delimiter,
-                            encoding=args.encoding, schema=schema, sheet=args.sheet)
+                            encoding=args.encoding, schema=schema, sheet=args.sheet,
+                            context_mode=args.context, context_columns=args.context_column)
         if args.output:
             write_report(args.output, report)
         if args.html:

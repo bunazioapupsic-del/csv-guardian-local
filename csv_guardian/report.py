@@ -19,6 +19,10 @@ def render_html(report):
     )
     columns = ', '.join(esc(c) for c in report['columns'])
     sheet = '<p>Worksheet: ' + esc(report['sheet']) + '</p>' if 'sheet' in report else ''
+    policy = report.get('context_policy', {})
+    notice = ('<p><strong>Context mode: ' + esc(policy['mode']) +
+              '.</strong> Review before sharing. Masked tokens reveal equality; full context exposes selected values.</p>'
+              if policy else '')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
@@ -33,7 +37,7 @@ body {{ max-width: 960px; padding: 24px; margin: auto; line-height: 1.55; }}
 meter {{ width: 100%; height: 20px; }} table {{ border-collapse: collapse; width: 100%; }}
 th,td {{ padding: 8px; border-bottom: 1px solid #888; text-align: left; overflow-wrap: anywhere; }}
 </style></head><body>
-<h1>CSV Guardian Local</h1><p>Offline data quality report</p>{sheet}
+<h1>CSV Guardian Local</h1><p>Offline data quality report</p>{sheet}{notice}
 <div class="cards"><div>Records<strong>{int(report['rows'])}</strong></div><div>Columns<strong>{len(report['columns'])}</strong></div><div>Issues<strong>{len(report['issues'])}</strong></div></div>
 <p>Columns: {columns}</p><h2>Issue breakdown</h2>{bars}
 <h2>Details</h2><table><thead><tr><th>Record</th><th>Issue</th><th>Details</th></tr></thead><tbody>{details}</tbody></table>
