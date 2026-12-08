@@ -9,14 +9,14 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install ".[excel]" "pyinstaller>=6,<7"
       - run: python -m unittest discover -s tests -v
       - run: python -m PyInstaller --noconfirm --clean --onefile --windowed --name CSV-Guardian --collect-submodules openpyxl desktop.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: CSV-Guardian-Windows
           path: dist/CSV-Guardian.exe
