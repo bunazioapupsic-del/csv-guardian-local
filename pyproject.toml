@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "csv-guardian-local"
-version = "0.5.0"
+version = "0.6.0"
 description = "Local CSV and spreadsheet data quality checks"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,6 +22,8 @@ Changelog = "https://github.com/bunazioapupsic-del/csv-guardian-local/blob/main/
 
 [project.scripts]
 csv-guardian = "csv_guardian.__main__:main"
+csv-guardian-batch = "csv_guardian.batch:main"
+csv-guardian-clean = "csv_guardian.cleanup:main"
 
 [project.gui-scripts]
 csv-guardian-desktop = "csv_guardian.gui:main"
