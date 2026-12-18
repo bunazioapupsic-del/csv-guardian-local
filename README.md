@@ -121,6 +121,22 @@ For example, an authorized user can include a non-sensitive reference ID in full
 
 No GUI, display server or Tkinter required for the CLI. Use it in CI, pre-import checks or scripts. Install `csv-guardian-local` (add the Excel extra for XLSX). Exit codes: 0 clean, 1 findings, 2 inspection or argument error. See [CI and pre-import examples](docs/automation.md). Do not upload reports containing private data to public CI artifacts.
 
+## Batch audits, cleanup and file comparison (v0.6.0 development)
+
+```sh
+csv-guardian-batch exports/ extra.xlsx --schema schema.json --output batch.json
+csv-guardian-clean incoming.csv cleaned.csv --drop-blank-rows --drop-duplicate-rows
+csv-guardian-compare last-month.csv this-month.csv --key id
+```
+
+**Batch auditing** checks files one after another and independently. Pass files or folders; a folder adds its `.csv` and `.xlsx` files in name order (not subfolders). The console shows a short summary per file; `--json` prints the full result. Saved JSON reports are numbered in input order and contain no filenames or paths, including for errors. Exit codes: 0 all clean, 1 findings, 2 any failure. XLSX uses the active worksheet. Reports may still contain column and worksheet names. All reports stay in memory for the batch; keep the batch size reasonable.
+
+**Cleanup** is CSV-only and opt-in. It removes entirely blank records and/or exact repeated data records, keeping the header and the first occurrence, and lists the logical record numbers it removed so you can review them. It never guesses missing values, changes cell strings, fixes formulas, or overwrites the input or an existing destination. CSV quoting and line endings can change. Duplicates may be intentional. Formulas are not sanitized for spreadsheet applications. A disk-write error may leave a partial new output. Re-audit the new copy before importing.
+
+**Comparison** shows what changed between two CSV or XLSX files: added and removed columns, plus added and removed records. With `--key` (a column that identifies each record, such as `id`), it also lists changed records and which columns changed, and reports blank or repeated keys. Without `--key`, records are compared as whole rows on the shared columns, so a changed row counts as one removed and one added record. Column order and row order do not matter. Output contains record numbers and column names only, never cell values. Exit codes: 0 identical, 1 differences, 2 error. Both files are loaded into memory.
+
+These commands are in the development branch, not in older PyPI versions.
+
 ## Desktop and native Excel (v0.3.0)
 
 Install Python 3.10+ with Tkinter (on some Linux systems install python3-tk separately). For native XLSX support:
@@ -130,7 +146,7 @@ python -m pip install ".[excel]"
 python desktop.py
 ```
 
-The desktop app supports file browsing, an optional schema, worksheet selection, a responsive background analysis task, light/dark themes and HTML/JSON report export. It shows the first 2,000 issues; exported reports contain all detected issues.
+The desktop app supports file browsing, an optional schema, worksheet selection, a CSV delimiter selector (Auto, comma, semicolon, tab or pipe; v0.6.0), a responsive background analysis task, light/dark themes and HTML/JSON report export. It shows the first 2,000 issues; exported reports contain all detected issues.
 
 CLI example:
 

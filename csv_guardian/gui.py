@@ -3,6 +3,7 @@ import queue
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
+from .options import DELIMITER_LABELS, resolve_delimiter
 from .report import write_report
 from .schema import load_schema
 from .workbook import audit_file
@@ -19,6 +20,7 @@ class GuardianApp:
         self.dark = tk.BooleanVar(value=True)
         self.path, self.schema, self.sheet = (tk.StringVar() for _ in range(3))
         self.status = tk.StringVar(value='Choose a CSV or XLSX file to get started.')
+        self.delimiter = tk.StringVar(value='Auto')
         self.context_mode = tk.StringVar(value='private')
         self.context_columns = tk.StringVar()
         self.result = None
@@ -38,6 +40,12 @@ class GuardianApp:
         row.pack(fill='x', pady=5)
         ttk.Label(row, text='Excel sheet (optional)', width=23).pack(side='left')
         ttk.Entry(row, textvariable=self.sheet).pack(side='left', fill='x', expand=True)
+        row = ttk.Frame(panel)
+        row.pack(fill='x', pady=5)
+        ttk.Label(row, text='CSV delimiter', width=23).pack(side='left')
+        ttk.Combobox(row, textvariable=self.delimiter, values=tuple(DELIMITER_LABELS),
+                     state='readonly', width=16).pack(side='left')
+        ttk.Label(row, text='Auto detects comma, semicolon, tab or pipe.').pack(side='left', padx=8)
         privacy = ttk.Frame(panel)
         privacy.pack(fill='x', pady=5)
         ttk.Label(privacy, text='Report context', width=23).pack(side='left')
@@ -94,6 +102,11 @@ class GuardianApp:
         if not path:
             messagebox.showwarning('Select a file', 'Choose a CSV or XLSX file first.')
             return
+        try:
+            delimiter = resolve_delimiter(self.delimiter.get(), path)
+        except ValueError as exc:
+            messagebox.showwarning('Check the delimiter', str(exc))
+            return
         mode = self.context_mode.get()
         columns = [name.strip() for name in self.context_columns.get().split(',') if name.strip()]
         if mode != 'private':
@@ -112,7 +125,7 @@ class GuardianApp:
         def worker():
             try:
                 schema = load_schema(schema_path) if schema_path else None
-                self.events.put(('ok', audit_file(path, schema=schema, sheet=sheet, context_mode=mode, context_columns=columns)))
+                self.events.put(('ok', audit_file(path, delimiter=delimiter, schema=schema, sheet=sheet, context_mode=mode, context_columns=columns)))
             except Exception as exc:
                 self.events.put(('error', str(exc)))
         threading.Thread(target=worker, daemon=True).start()

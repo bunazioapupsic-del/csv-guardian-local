@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (development)
+
+- Add `csv-guardian-batch` for independent CSV and XLSX audits with per-file status. Folders expand to their CSV/XLSX files; the console shows a readable summary and `--json` prints the full result.
+- Add `csv-guardian-clean`: opt-in cleanup into a new CSV that removes blank and exact duplicate records and lists the removed record numbers.
+- Add `csv-guardian-compare` for CSV/XLSX file comparison: added/removed columns and records, and changed records by key column. Reports never include cell values.
+- Add a CSV delimiter selector to the desktop app (issue #1).
+- Rebuilt on the current main branch so repository links keep the csv-guardian-local name.
+- All features remain free under MIT; no new runtime dependencies.
+
 ## 0.5.0
 
 - Add project policies, keyboard navigation, accessible report markup, and a local clear-results control.
